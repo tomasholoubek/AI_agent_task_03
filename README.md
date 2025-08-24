@@ -1,4 +1,4 @@
-# AI Agent Task 03 – Vacation Planner (LangGraph + LangChain)
+# AI Agent Task 03 – Vacation Planner (LangGraph)
 
 This repository contains a simple console-based ReAct agent that helps plan vacations in Czech. The main implementation lives in the `2_react` subfolder.
 
@@ -46,17 +46,6 @@ Using a .env file (preferred):
   - `TAVILY_API_KEY` (recommended for better search)
   - `OPENWEATHERMAP_API_KEY` (required for weather)
 
-Alternatively, export in shell (examples):
-- macOS/Linux (bash/zsh):
-  - `export OPENAI_API_KEY="sk-..."`
-  - `export TAVILY_API_KEY="tvly-..."` (optional)
-  - `export OPENWEATHERMAP_API_KEY="owm-..."`
-- Windows PowerShell:
-  - `setx OPENAI_API_KEY "sk-..."`
-  - `setx TAVILY_API_KEY "tvly-..."`
-  - `setx OPENWEATHERMAP_API_KEY "owm-..."`
-  - Restart your terminal after `setx`.
-
 ### 5) Run the app
 From the repository root:
 - `uv run --project 2_react python 2_react/main.py`
@@ -80,18 +69,6 @@ Quit with: `quit`, `exit`, or `q`.
 - Currency conversion: exchangerate.host (no key)
 - Public holidays: Nager.Date API (no key)
 - Current date/time: local clock helper (no key)
-
-## Logging (ReAct progress)
-The app logs the agent's step-by-step progress (tool calls and results):
-- Console logging at INFO level by default.
-- A file log is written to `2_react/react_agent.log`.
-- Control verbosity with env var `REACT_LOG_LEVEL`.
-  - `REACT_LOG_LEVEL=DEBUG uv run --project 2_react python 2_react/main.py`
-  - `REACT_LOG_LEVEL=INFO uv run --project 2_react python 2_react/main.py`
-
-What you will see:
-- `[AI -> TOOL] <tool_name> args=...` when the agent calls a tool.
-- `[TOOL RESULT] <tool_name>: ...` with truncated tool output.
 
 ## Troubleshooting
 - Missing keys: If weather or search fails, check your API keys and that `.env` is in `2_react/` (main.py calls `load_dotenv()` so running from `2_react/` helps).
