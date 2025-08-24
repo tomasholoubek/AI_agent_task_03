@@ -1,0 +1,53 @@
+# --- OS-specific junk ---
+.DS_Store
+Thumbs.db
+
+# --- Python caches ---
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Virtual environments ---
+.venv/
+venv/
+ENV/
+.envrc
+.python-version
+
+# --- Environment variables ---
+# Ignore real env files, but keep examples
+*.env
+!.env.example
+2_react/.env
+!2_react/.env.example
+
+# --- Build & packaging ---
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# --- Testing & coverage ---
+.pytest_cache/
+.coverage*
+coverage.xml
+htmlcov/
+
+# --- Logs & runtime files ---
+*.log
+2_react/react_agent.log
+
+# --- Project artifacts ---
+2_react/graph.png
+
+# --- IDE / Editor ---
+.idea/
+.vscode/
+*.iml
+
+# --- Caches ---
+.cache/
+
+# --- Not ignored on purpose ---
+# uv.lock is kept to pin dependencies
+# 2_react/uv.lock should be tracked
